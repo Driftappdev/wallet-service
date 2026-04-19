@@ -1,0 +1,43 @@
+﻿[package]
+name = "titan-wallet"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Async Runtime & Web
+tokio = { version = "1.34", features = ["full"] }
+axum = "0.7"
+tonic = "0.10"
+prost = "0.12"
+tower = { version = "0.4", features = ["timeout", "load-shed", "limit"] }
+
+# Database & Redis
+sqlx = { version = "0.7", features = ["runtime-tokio-rustls", "postgres", "uuid", "chrono", "rust_decimal"] }
+redis = { version = "0.24", features = ["tokio-comp"] }
+redlock = "1"
+
+# Data Types
+uuid = { version = "1.6", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+rust_decimal = { version = "1.33", features = ["db-postgres"] }
+rust_decimal_macros = "1.33"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+async-trait = "0.1"
+
+# Observability
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+metrics = "0.21"
+metrics-exporter-prometheus = "0.12"
+
+# Security & Utilities
+secrecy = "0.8"
+dotenvy = "0.15"
+config = "0.13"
+anyhow = "1.0"
+thiserror = "1.0"
+lib_package = { path = "../lib_package" }
+
+[build-dependencies]
+tonic-build = "0.10"

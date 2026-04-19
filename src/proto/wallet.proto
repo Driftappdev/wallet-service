@@ -1,0 +1,48 @@
+syntax = "proto3";
+package wallet;
+
+service WalletService {
+  rpc Deposit (DepositRequest) returns (DepositResponse);
+  rpc Withdraw (WithdrawRequest) returns (WithdrawResponse);
+  rpc Transfer (TransferRequest) returns (TransferResponse);
+}
+
+message DepositRequest {
+  string wallet_id = 1;
+  string amount = 2;
+  string reference_id = 3;
+  string signature = 4;
+}
+
+message DepositResponse {
+  bool success = 1;
+  string tx_id = 2;
+  string message = 3;
+}
+
+message WithdrawRequest {
+  string wallet_id = 1;
+  string amount = 2;
+  string reference_id = 3;
+  string signature = 4;
+}
+
+message WithdrawResponse {
+  bool success = 1;
+  string tx_id = 2;
+  string message = 3;
+}
+
+message TransferRequest {
+  string from_wallet_id = 1;
+  string to_wallet_id = 2;
+  string amount = 3;
+  string reference_id = 4;
+  string signature = 5;
+}
+
+message TransferResponse {
+  bool success = 1;
+  string tx_id = 2;
+  string message = 3;
+}
