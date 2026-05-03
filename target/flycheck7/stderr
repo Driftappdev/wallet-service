@@ -1,0 +1,15 @@
+    Blocking waiting for file lock on package cache
+    Updating crates.io index
+error: failed to get `lib_package` as a dependency of package `titan-wallet v0.1.0 (C:\Users\AdminWC\Dift App project\Production-ready\wallet-service)`
+
+Caused by:
+  failed to load source for dependency `lib_package`
+
+Caused by:
+  Unable to update C:\Users\AdminWC\Dift App project\Production-ready\lib_package
+
+Caused by:
+  failed to read `C:\Users\AdminWC\Dift App project\Production-ready\lib_package\Cargo.toml`
+
+Caused by:
+  The system cannot find the path specified. (os error 3)
